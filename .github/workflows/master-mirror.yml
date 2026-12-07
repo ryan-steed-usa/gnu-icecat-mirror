@@ -15,7 +15,7 @@ jobs:
       - name: Update mirror
         run: |
           git remote add upstream https://https.git.savannah.gnu.org/git/gnuzilla.git
-          git pull --tags upstream master
+          git pull --all --tags --force
           git push --tags --set-upstream origin master
           gh workflow run release.yml --ref main
         env:
